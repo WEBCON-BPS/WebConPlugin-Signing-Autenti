@@ -58,6 +58,18 @@ namespace WebCon.Plugins.Signing.Autenti.SignLink
         [ConfigEditableItemListColumnID("Email")]
         public int Email { get; set; }
 
+        [ConfigStudioTranslation("Rola", TranslationCulture.plPL, Description = "Opcjonalna - jeśli kolumna jest wskazana, odbiorcy z rolą \"Do wglądu\" są pomijani, ponieważ Autenti nie udostępnia dla nich linku")]
+        [ConfigEditableItemListColumnID("Role", "Optional - if the column is mapped, recipients with the \"Viewer\" role are skipped, because Autenti does not provide a link for them", false)]
+        public int? Role { get; set; }
+
+        [ConfigStudioTranslation("Status podpisu", TranslationCulture.plPL, Description = "Opcjonalna - jeśli kolumna jest wskazana razem z kolumną \"Kolejność podpisu\", link dla \"Podpisujących\" i \"Parafujących\" jest pobierany tylko dla pierwszego z nich (wg kolejności podpisu), który nie wykonał jeszcze swojego zadania.")]
+        [ConfigEditableItemListColumnID("Signature Status", true, Description = "Optional - if the column is mapped together with the \"Signing Order\" column, the link for \"Signers\" and \"Approvers\" is retrieved only for the first of them (by signing order) who has not completed their task yet.")]
+        public int? SignatureStatus { get; set; }
+
+        [ConfigStudioTranslation("Kolejność podpisu", TranslationCulture.plPL, Description = "Opcjonalna - używana razem z kolumną \"Status podpisu\". Kolejność dotyczy tylko \"Podpisujących\" i \"Parafujących\". Należy ją wskazać, gdy dokument został wysłany z uwzględnieniem kolejności podpisów.")]
+        [ConfigEditableItemListColumnID("Signing Order", Description = "Optional - used together with the \"Signature Status\" column. The order applies only to \"Signers\" and \"Approvers\". Map it when the document was sent with signing order included.", ItemListColumnTypes = ItemListColumnTypes.Decimal | ItemListColumnTypes.CalculatedDecimal)]
+        public int? SigningOrder { get; set; }
+
         [ConfigStudioTranslation("Link do podpisu", TranslationCulture.plPL)]
         [ConfigEditableItemListColumnID("Signature Link")]
         public int SignatureLink { get; set; }

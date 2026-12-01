@@ -1,4 +1,10 @@
 ﻿{
+  "$schema": "https://developer.webcon.com/schemas/package-manifest/v1/package-manifest.schema.json",
+  "package": {
+    "guid": "e19909b1-30db-4325-93c3-07fd1bbe90de",
+    "name": "WebCon.Plugins.Signing.Autenti",
+    "version": "1.0.0"
+  },
   "extensions": [
     {
       "guid": "4a5d9248-1bd9-425b-8d60-06eb2c0bc880",
@@ -14,7 +20,15 @@
       "description": " Actions allow to withdraw document",
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.Withdrawal.WithdrawalAction",
-      "type": "CustomAction"
+      "type": "CustomAction",
+      "consents": {
+        "connections:credentials": {
+          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+        },
+        "network:outbound": {
+          "reason": "Withdraws the document in the Autenti API."
+        }
+      }
     },
     {
       "guid": "cef76467-a68b-4d16-8837-2e7fa1c2e7da",
@@ -30,7 +44,15 @@
       "description": "Data source with available labels",
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.Sources.AvailableTags",
-      "type": "CustomDataSource"
+      "type": "CustomDataSource",
+      "consents": {
+        "connections:credentials": {
+          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+        },
+        "network:outbound": {
+          "reason": "Downloads the available labels from the Autenti API."
+        }
+      }
     },
     {
       "guid": "bbec1725-4e08-4076-8ec3-a30af1fedbae",
@@ -38,7 +60,15 @@
       "description": "This action allows to send a reminder to signers who have not yet completed their task",
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.SendReminder.SendReminderAction",
-      "type": "CustomAction"
+      "type": "CustomAction",
+      "consents": {
+        "connections:credentials": {
+          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+        },
+        "network:outbound": {
+          "reason": "Asks the Autenti API to send a reminder to the signers."
+        }
+      }
     },
     {
       "guid": "3c7b2c0a-25d4-4836-ad78-acb33e0b360a",
@@ -46,7 +76,15 @@
       "description": "This action allows to download a direct link to the signature for each signer",
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.SignLink.GetSignLink",
-      "type": "CustomAction"
+      "type": "CustomAction",
+      "consents": {
+        "connections:credentials": {
+          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+        },
+        "network:outbound": {
+          "reason": "Downloads the signing links for the recipients from the Autenti API."
+        }
+      }
     },
     {
       "guid": "ac32231a-50e7-40de-b53b-f692ef054160",
@@ -54,7 +92,19 @@
       "description": "This action allows to download the document with the certificate once the signing process is complete",
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.GetDocument.GetDocumentAction",
-      "type": "CustomAction"
+      "type": "CustomAction",
+      "consents": {
+        "attachments:read": {},
+        "attachments:write": {
+          "reason": "Saves the signed document and the signature card as attachments of the current element, replacing an existing file or adding a new one."
+        },
+        "connections:credentials": {
+          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+        },
+        "network:outbound": {
+          "reason": "Downloads the signed document and the signature card from the Autenti API."
+        }
+      }
     },
     {
       "guid": "ba34852b-661c-4620-b5d6-b902203fb2ef",
@@ -94,7 +144,15 @@
       "description": "This action allows to get signing status for each person",
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.GetStatuses.GetRecipientsSignatureStatusAction",
-      "type": "CustomAction"
+      "type": "CustomAction",
+      "consents": {
+        "connections:credentials": {
+          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+        },
+        "network:outbound": {
+          "reason": "Downloads the signing status of the recipients from the Autenti API."
+        }
+      }
     },
     {
       "guid": "e87ba063-4405-41e2-93eb-1c0caabb9bdc",
@@ -102,7 +160,15 @@
       "description": "This action allows to get status of signing process",
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.GetStatuses.GetDocumentStatusAction",
-      "type": "CustomAction"
+      "type": "CustomAction",
+      "consents": {
+        "connections:credentials": {
+          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+        },
+        "network:outbound": {
+          "reason": "Downloads the document status from the Autenti API."
+        }
+      }
     },
     {
       "guid": "369ca9e0-b552-4bb5-ae64-a4833294961b",
@@ -110,13 +176,23 @@
       "description": "This action allows to start the signing process",
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.SendForSignature.SendForSignatureAction",
-      "type": "CustomAction"
+      "type": "CustomAction",
+      "consents": {
+        "attachments:read": {},
+        "connections:credentials": {
+          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+        },
+        "network:outbound": {
+          "reason": "Sends the documents and the recipients to the Autenti API."
+        },
+        "database:access": {
+          "reason": "Runs the configured SQL query that selects the attachments to send, when attachments are selected by SQL query."
+        }
+      }
     }
   ],
   "dependencies": [
     "WebCon.Plugins.Signing.Autenti",
     "Polly.Core"
-  ],
-
-  "version": "26"
+  ]
 }

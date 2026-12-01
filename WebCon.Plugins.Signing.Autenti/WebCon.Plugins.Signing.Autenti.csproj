@@ -6,12 +6,12 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>WebCon.Plugins.Signing.Autenti</RootNamespace>
     <AssemblyName>WebCon.Plugins.Signing.Autenti</AssemblyName>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <SignAssembly>true</SignAssembly>
     <AssemblyOriginatorKeyFile>temporary_key.snk</AssemblyOriginatorKeyFile>
-	<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
-	  <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-	  <EnableDefaultItems>false</EnableDefaultItems>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultItems>false</EnableDefaultItems>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Api\DocumentLockException.cs" />
@@ -98,8 +98,14 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Polly.Core" Version="8.7.0" />
-    <PackageReference Include="WEBCON.BPS.2026.SDK.Libraries" Version="26.1.1.26">
-		<ExcludeAssets>runtime</ExcludeAssets>
-	</PackageReference>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1">
+      <ExcludeAssets>runtime;native</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="WebCon.WorkFlow.SDK">
+      <HintPath>..\ReferenceDll\WebCon.WorkFlow.SDK.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 </Project>

@@ -5,26 +5,23 @@ on:
 
 jobs:
   build:
+
     runs-on: windows-latest
 
     steps:
     - uses: actions/checkout@v4
-
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 9.0.x       
-
+        dotnet-version: 10.0.x
     - name: Restore dependencies
       run: dotnet restore WebCon.Plugins.Signing.Autenti.sln
-
     - name: Build
-      run: dotnet build WebCon.Plugins.Signing.Autenti.sln --no-restore --configuration Release 
-
+      run: dotnet build WebCon.Plugins.Signing.Autenti.sln --no-restore --configuration Release
     - uses: actions/upload-artifact@v4
       with:
         name: WebCon.Plugins.Signing.Autenti
         path: |
-          WebCon.Plugins.Signing.Autenti/bin/Release/net9.0/WebCon.Plugins.Signing.Autenti.dll
-          WebCon.Plugins.Signing.Autenti/bin/Release/net9.0/Polly.Core.dll
-          WebCon.Plugins.Signing.Autenti/bin/Release/net9.0/WebCon.Plugins.Signing.Autenti.json
+          WebCon.Plugins.Signing.Autenti/bin/Release/net10.0/WebCon.Plugins.Signing.Autenti.dll
+          WebCon.Plugins.Signing.Autenti/bin/Release/net10.0/Polly.Core.dll
+          WebCon.Plugins.Signing.Autenti/bin/Release/net10.0/WebCon.Plugins.Signing.Autenti.json
