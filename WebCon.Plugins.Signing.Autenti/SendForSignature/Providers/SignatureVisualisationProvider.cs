@@ -1,6 +1,7 @@
 ﻿using System;
 using WebCon.Plugins.Signing.Autenti.Api.Models;
 using WebCon.WorkFlow.SDK.ActionPlugins.Model;
+using WebCon.WorkFlow.SDK.Tools.Other;
 
 namespace WebCon.Plugins.Signing.Autenti.SendForSignature.Providers;
 
@@ -37,7 +38,7 @@ public class SignatureVisualisationProvider(DocumentDetailsConfig config, Action
         if(!config.SignatureVisualizationFieldId.HasValue)
             throw new InvalidOperationException("Signature visualization field ID is not set.");
 
-        var id = context.CurrentDocument.ChooseFields.GetByID(config.SignatureVisualizationFieldId.Value).Value.ID;
+        var id = TextHelper.GetPairId(context.CurrentDocument.GetFieldValue(config.SignatureVisualizationFieldId.Value)?.ToString());
 
         if (!int.TryParse(id, out var intValue) || !Enum.IsDefined(typeof(SignatureRepresentation), intValue))
             throw new InvalidOperationException($"'{id}' is not a valid Signature Visualization value. Use custom data source with Signature Visualisations provided in package.");
