@@ -103,11 +103,8 @@ public class SendForSignatureAction : CustomAction<SendForSignatureConfig>
     private static bool AllMatchedRecipientsHaveAutentiId(List<RecipientStatus> recipients, RecipientRowMatcher matcher, ItemsList list)
     {
         var matched = recipients.Where(r => matcher.FindMatch(list, r) != null).ToList();
-        return matched.Count > 0 && matched.All(r => IsPublicSigningProcessId(r.AutentiId));
+        return matched.Count > 0 && matched.All(r => AutentiIds.IsPublicPartyId(r.AutentiId));
     }
-
-    private static bool IsPublicSigningProcessId(string autentiId)
-        => autentiId?.StartsWith(AutentiIds.PublicSigningProcessIdPrefix, StringComparison.Ordinal) == true;
 
     private IAutentiApiService PrepareAutentiService(ActionContextInfo context, IAutentiHttpClient httpClient)
     {

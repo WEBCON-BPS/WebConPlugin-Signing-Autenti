@@ -1,4 +1,6 @@
-﻿namespace WebCon.Plugins.Signing.Autenti.Api.Models;
+﻿using System;
+
+namespace WebCon.Plugins.Signing.Autenti.Api.Models;
 
 public static class AutentiActions
 {
@@ -40,6 +42,12 @@ public static class AutentiVisualisations
     public const string Manual = "VISUALISATION:MANUAL";
 }
 
+public static class AutentiFilePurposes
+{
+    public const string SignedContentFile = "SIGNED_CONTENT_FILE";
+    public const string SignatureCard = "SIGNATURE_CARD";
+}
+
 public static class AutentiRoles
 {
     public const string Signer = "SIGNER";
@@ -69,7 +77,10 @@ public static class AutentiSignatureTypes
 
 public static class AutentiIds
 {
-    public const string PublicSigningProcessIdPrefix = "PARTY-PUBLIC_SIGNING_PROCESS_ID:";
+    public const string PublicPartyIdPrefix = "PARTY-PUBLIC_";
+
+    public static bool IsPublicPartyId(string partyId)
+        => partyId?.StartsWith(PublicPartyIdPrefix, StringComparison.Ordinal) == true;
 }
 
 public static class AutentiIdentification
