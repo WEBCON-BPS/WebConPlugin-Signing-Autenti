@@ -2,191 +2,480 @@
   "$schema": "https://developer.webcon.com/schemas/package-manifest/v1/package-manifest.schema.json",
   "package": {
     "guid": "e19909b1-30db-4325-93c3-07fd1bbe90de",
-    "name": "WebCon.Plugins.Signing.Autenti",
+    "name": {
+      "default": "Autenti signing",
+      "translations": {
+        "pl": "Podpisywanie Autenti",
+        "de": "Signieren mit Autenti"
+      }
+    },
+    "description": {
+      "default": "Plugins for integrating WEBCON with Autenti signatures.",
+      "translations": {
+        "pl": "Dodatki do integracji WEBCON z podpisami Autenti.",
+        "de": "Plugins für die Integration von WEBCON mit Signaturen von Autenti."
+      }
+    },
     "version": "1.0.0"
   },
   "extensions": [
     {
       "guid": "4a5d9248-1bd9-425b-8d60-06eb2c0bc880",
-      "name": "[AUTENTI] Signature Visualisations",
-      "description": "Signature visualisations available in the signing process",
+      "name": {
+        "default": "[AUTENTI] Signature visualizations",
+        "translations": {
+          "pl": "[AUTENTI] Wizualizacje podpisu",
+          "de": "[AUTENTI] Signaturvisualisierungen"
+        }
+      },
+      "description": {
+        "default": "Signature visualizations available in the signing process.",
+        "translations": {
+          "pl": "Wizualizacje podpisu dostępne w procesie podpisywania.",
+          "de": "Im Signaturvorgang verfügbare Signaturvisualisierungen."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.Sources.SignatureVisualisations",
       "type": "CustomDataSource"
     },
     {
       "guid": "3693ba54-a01c-4d0a-bb2b-9e2a14f466a4",
-      "name": "[AUTENTI API] Document Withdrawal",
-      "description": " Actions allow to withdraw document",
+      "name": {
+        "default": "[AUTENTI API] Withdraw document",
+        "translations": {
+          "pl": "[AUTENTI API] Wycofaj dokument",
+          "de": "[AUTENTI API] Dokument zurückziehen"
+        }
+      },
+      "description": {
+        "default": "Withdraws the document sent for signing.",
+        "translations": {
+          "pl": "Wycofuje dokument wysłany do podpisu.",
+          "de": "Zieht das zur Signatur gesendete Dokument zurück."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.Withdrawal.WithdrawalAction",
       "type": "CustomAction",
       "consents": {
         "connections:credentials": {
-          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+          "reason": {
+            "default": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti.",
+            "translations": {
+              "pl": "Odczytuje połączenie Autenti (identyfikator klienta, klucz prywatny PEM), aby zalogować się do Autenti.",
+              "de": "Liest die Autenti-Verbindung (Client-ID, privater PEM-Schlüssel), um sich bei Autenti anzumelden."
+            }
+          }
         },
         "network:outbound": {
-          "reason": "Withdraws the document in the Autenti API."
+          "reason": {
+            "default": "Withdraws the document in the Autenti API.",
+            "translations": {
+              "pl": "Wycofuje dokument w API Autenti.",
+              "de": "Zieht das Dokument in der Autenti-API zurück."
+            }
+          }
         }
       }
     },
     {
       "guid": "cef76467-a68b-4d16-8837-2e7fa1c2e7da",
-      "name": "[AUTENTI] Available Languages",
-      "description": "Languages available to use in signing process",
+      "name": {
+        "default": "[AUTENTI] Available languages",
+        "translations": {
+          "pl": "[AUTENTI] Dostępne języki",
+          "de": "[AUTENTI] Verfügbare Sprachen"
+        }
+      },
+      "description": {
+        "default": "Languages available in the signing process.",
+        "translations": {
+          "pl": "Języki dostępne w procesie podpisywania.",
+          "de": "Im Signaturvorgang verfügbare Sprachen."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.Sources.AvailableLanguages",
       "type": "CustomDataSource"
     },
     {
       "guid": "22a21b54-3fbd-4635-9170-53cc8d3ed876",
-      "name": "[AUTENTI API] Available labels",
-      "description": "Data source with available labels",
+      "name": {
+        "default": "[AUTENTI API] Available labels",
+        "translations": {
+          "pl": "[AUTENTI API] Dostępne etykiety",
+          "de": "[AUTENTI API] Verfügbare Labels"
+        }
+      },
+      "description": {
+        "default": "Data source with the available labels.",
+        "translations": {
+          "pl": "Źródło danych z dostępnymi etykietami.",
+          "de": "Datenquelle mit den verfügbaren Labels."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.Sources.AvailableTags",
       "type": "CustomDataSource",
       "consents": {
         "connections:credentials": {
-          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+          "reason": {
+            "default": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti.",
+            "translations": {
+              "pl": "Odczytuje połączenie Autenti (identyfikator klienta, klucz prywatny PEM), aby zalogować się do Autenti.",
+              "de": "Liest die Autenti-Verbindung (Client-ID, privater PEM-Schlüssel), um sich bei Autenti anzumelden."
+            }
+          }
         },
         "network:outbound": {
-          "reason": "Downloads the available labels from the Autenti API."
+          "reason": {
+            "default": "Downloads the available labels from the Autenti API.",
+            "translations": {
+              "pl": "Pobiera dostępne etykiety z API Autenti.",
+              "de": "Lädt die verfügbaren Labels von der Autenti-API herunter."
+            }
+          }
         }
       }
     },
     {
       "guid": "bbec1725-4e08-4076-8ec3-a30af1fedbae",
-      "name": "[AUTENTI API] Send Reminders",
-      "description": "This action allows to send a reminder to signers who have not yet completed their task",
+      "name": {
+        "default": "[AUTENTI API] Send reminders",
+        "translations": {
+          "pl": "[AUTENTI API] Wyślij przypomnienia",
+          "de": "[AUTENTI API] Erinnerungen senden"
+        }
+      },
+      "description": {
+        "default": "Sends a reminder to the signers who have not completed their task yet.",
+        "translations": {
+          "pl": "Wysyła przypomnienie do osób podpisujących, które nie wykonały jeszcze swojego zadania.",
+          "de": "Sendet eine Erinnerung an die Unterzeichnenden, die ihre Aufgabe noch nicht erledigt haben."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.SendReminder.SendReminderAction",
       "type": "CustomAction",
       "consents": {
         "connections:credentials": {
-          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+          "reason": {
+            "default": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti.",
+            "translations": {
+              "pl": "Odczytuje połączenie Autenti (identyfikator klienta, klucz prywatny PEM), aby zalogować się do Autenti.",
+              "de": "Liest die Autenti-Verbindung (Client-ID, privater PEM-Schlüssel), um sich bei Autenti anzumelden."
+            }
+          }
         },
         "network:outbound": {
-          "reason": "Asks the Autenti API to send a reminder to the signers."
+          "reason": {
+            "default": "Asks the Autenti API to send a reminder to the signers.",
+            "translations": {
+              "pl": "Zleca API Autenti wysłanie przypomnienia do osób podpisujących.",
+              "de": "Beauftragt die Autenti-API, eine Erinnerung an die Unterzeichnenden zu senden."
+            }
+          }
         }
       }
     },
     {
       "guid": "3c7b2c0a-25d4-4836-ad78-acb33e0b360a",
-      "name": "[AUTENTI API] Get link for sign",
-      "description": "This action allows to download a direct link to the signature for each signer",
+      "name": {
+        "default": "[AUTENTI API] Get signing link",
+        "translations": {
+          "pl": "[AUTENTI API] Pobierz link do podpisu",
+          "de": "[AUTENTI API] Signaturlink abrufen"
+        }
+      },
+      "description": {
+        "default": "Downloads a direct signing link for each signer.",
+        "translations": {
+          "pl": "Pobiera bezpośredni link do podpisu dla każdej osoby podpisującej.",
+          "de": "Ruft für jede unterzeichnende Person einen direkten Signaturlink ab."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.SignLink.GetSignLink",
       "type": "CustomAction",
       "consents": {
         "connections:credentials": {
-          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+          "reason": {
+            "default": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti.",
+            "translations": {
+              "pl": "Odczytuje połączenie Autenti (identyfikator klienta, klucz prywatny PEM), aby zalogować się do Autenti.",
+              "de": "Liest die Autenti-Verbindung (Client-ID, privater PEM-Schlüssel), um sich bei Autenti anzumelden."
+            }
+          }
         },
         "network:outbound": {
-          "reason": "Downloads the signing links for the recipients from the Autenti API."
+          "reason": {
+            "default": "Downloads the signing links for the recipients from the Autenti API.",
+            "translations": {
+              "pl": "Pobiera z API Autenti linki do podpisu dla odbiorców.",
+              "de": "Lädt die Signaturlinks für die Empfänger von der Autenti-API herunter."
+            }
+          }
         }
       }
     },
     {
       "guid": "ac32231a-50e7-40de-b53b-f692ef054160",
-      "name": "[AUTENTI API] Get document",
-      "description": "This action allows to download the document with the certificate once the signing process is complete",
+      "name": {
+        "default": "[AUTENTI API] Get document",
+        "translations": {
+          "pl": "[AUTENTI API] Pobierz dokument",
+          "de": "[AUTENTI API] Dokument abrufen"
+        }
+      },
+      "description": {
+        "default": "Downloads the document with the certificate once the signing process is complete.",
+        "translations": {
+          "pl": "Pobiera dokument wraz z certyfikatem po zakończeniu procesu podpisywania.",
+          "de": "Lädt das Dokument mit dem Zertifikat herunter, sobald der Signaturvorgang abgeschlossen ist."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.GetDocument.GetDocumentAction",
       "type": "CustomAction",
       "consents": {
         "attachments:read": {},
         "attachments:write": {
-          "reason": "Saves the signed document and the signature card as attachments of the current element, replacing an existing file or adding a new one."
+          "reason": {
+            "default": "Saves the signed document and the signature card as attachments of the current instance, replacing an existing file or adding a new one.",
+            "translations": {
+              "pl": "Zapisuje podpisany dokument i kartę podpisu jako załączniki bieżącego elementu, zastępując istniejący plik lub dodając nowy.",
+              "de": "Speichert das signierte Dokument und die Signaturkarte als Anhänge des aktuellen Elements und ersetzt dabei eine vorhandene Datei oder fügt eine neue hinzu."
+            }
+          }
         },
         "connections:credentials": {
-          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+          "reason": {
+            "default": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti.",
+            "translations": {
+              "pl": "Odczytuje połączenie Autenti (identyfikator klienta, klucz prywatny PEM), aby zalogować się do Autenti.",
+              "de": "Liest die Autenti-Verbindung (Client-ID, privater PEM-Schlüssel), um sich bei Autenti anzumelden."
+            }
+          }
         },
         "network:outbound": {
-          "reason": "Downloads the signed document and the signature card from the Autenti API."
+          "reason": {
+            "default": "Downloads the signed document and the signature card from the Autenti API.",
+            "translations": {
+              "pl": "Pobiera z API Autenti podpisany dokument i kartę podpisu.",
+              "de": "Lädt das signierte Dokument und die Signaturkarte von der Autenti-API herunter."
+            }
+          }
         }
       }
     },
     {
       "guid": "ba34852b-661c-4620-b5d6-b902203fb2ef",
-      "name": "[AUTENTI] Recipent roles",
-      "description": "Data source with available recipient roles",
+      "name": {
+        "default": "[AUTENTI] Recipient roles",
+        "translations": {
+          "pl": "[AUTENTI] Role odbiorców",
+          "de": "[AUTENTI] Empfängerrollen"
+        }
+      },
+      "description": {
+        "default": "Data source with the available recipient roles.",
+        "translations": {
+          "pl": "Źródło danych z dostępnymi rolami odbiorców.",
+          "de": "Datenquelle mit den verfügbaren Empfängerrollen."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.Sources.RecipentRoles",
       "type": "CustomDataSource"
     },
     {
       "guid": "b1108416-9070-4bf0-b3f4-4a2d71df6ccc",
-      "name": "[AUTENTI] Signature types",
-      "description": "Data source with available signature types",
+      "name": {
+        "default": "[AUTENTI] Signature types",
+        "translations": {
+          "pl": "[AUTENTI] Typy podpisu",
+          "de": "[AUTENTI] Signaturtypen"
+        }
+      },
+      "description": {
+        "default": "Data source with the available signature types.",
+        "translations": {
+          "pl": "Źródło danych z dostępnymi typami podpisu.",
+          "de": "Datenquelle mit den verfügbaren Signaturtypen."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.Sources.SignatureTypes",
       "type": "CustomDataSource"
     },
     {
       "guid": "19b19bb1-391e-48bd-bd45-cf577ca05ab9",
-      "name": "[AUTENTI] Recipient signature status",
-      "description": "Data source with available recipient signature statuses",
+      "name": {
+        "default": "[AUTENTI] Recipient signature status",
+        "translations": {
+          "pl": "[AUTENTI] Status podpisu odbiorcy",
+          "de": "[AUTENTI] Signaturstatus des Empfängers"
+        }
+      },
+      "description": {
+        "default": "Data source with the available recipient signature statuses.",
+        "translations": {
+          "pl": "Źródło danych z dostępnymi statusami podpisu odbiorców.",
+          "de": "Datenquelle mit den verfügbaren Signaturstatus der Empfänger."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.Sources.RecipientSignatureStatus",
       "type": "CustomDataSource"
     },
     {
       "guid": "ae29f1fb-ef47-435c-a298-7ac7bfbe5e7c",
-      "name": "[AUTENTI] Document status",
-      "description": "Data source with available document statuses",
+      "name": {
+        "default": "[AUTENTI] Document status",
+        "translations": {
+          "pl": "[AUTENTI] Status dokumentu",
+          "de": "[AUTENTI] Dokumentstatus"
+        }
+      },
+      "description": {
+        "default": "Data source with the available document statuses.",
+        "translations": {
+          "pl": "Źródło danych z dostępnymi statusami dokumentu.",
+          "de": "Datenquelle mit den verfügbaren Dokumentstatus."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.Sources.DocumentStatus",
       "type": "CustomDataSource"
     },
     {
       "guid": "3f42004d-ee34-4d7f-901a-69a6c02c4987",
-      "name": "[AUTENTI API] Get recipients signature status",
-      "description": "This action allows to get signing status for each person",
+      "name": {
+        "default": "[AUTENTI API] Get recipients' signature status",
+        "translations": {
+          "pl": "[AUTENTI API] Pobierz status podpisu odbiorców",
+          "de": "[AUTENTI API] Signaturstatus der Empfänger abrufen"
+        }
+      },
+      "description": {
+        "default": "Gets the signing status of each recipient.",
+        "translations": {
+          "pl": "Pobiera status podpisu każdego odbiorcy.",
+          "de": "Ruft den Signaturstatus jedes Empfängers ab."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.GetStatuses.GetRecipientsSignatureStatusAction",
       "type": "CustomAction",
       "consents": {
         "connections:credentials": {
-          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+          "reason": {
+            "default": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti.",
+            "translations": {
+              "pl": "Odczytuje połączenie Autenti (identyfikator klienta, klucz prywatny PEM), aby zalogować się do Autenti.",
+              "de": "Liest die Autenti-Verbindung (Client-ID, privater PEM-Schlüssel), um sich bei Autenti anzumelden."
+            }
+          }
         },
         "network:outbound": {
-          "reason": "Downloads the signing status of the recipients from the Autenti API."
+          "reason": {
+            "default": "Downloads the signing status of the recipients from the Autenti API.",
+            "translations": {
+              "pl": "Pobiera z API Autenti status podpisu odbiorców.",
+              "de": "Lädt den Signaturstatus der Empfänger von der Autenti-API herunter."
+            }
+          }
         }
       }
     },
     {
       "guid": "e87ba063-4405-41e2-93eb-1c0caabb9bdc",
-      "name": "[AUTENTI API] Get document status",
-      "description": "This action allows to get status of signing process",
+      "name": {
+        "default": "[AUTENTI API] Get document status",
+        "translations": {
+          "pl": "[AUTENTI API] Pobierz status dokumentu",
+          "de": "[AUTENTI API] Dokumentstatus abrufen"
+        }
+      },
+      "description": {
+        "default": "Gets the status of the signing process.",
+        "translations": {
+          "pl": "Pobiera status procesu podpisywania.",
+          "de": "Ruft den Status des Signaturvorgangs ab."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.GetStatuses.GetDocumentStatusAction",
       "type": "CustomAction",
       "consents": {
         "connections:credentials": {
-          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+          "reason": {
+            "default": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti.",
+            "translations": {
+              "pl": "Odczytuje połączenie Autenti (identyfikator klienta, klucz prywatny PEM), aby zalogować się do Autenti.",
+              "de": "Liest die Autenti-Verbindung (Client-ID, privater PEM-Schlüssel), um sich bei Autenti anzumelden."
+            }
+          }
         },
         "network:outbound": {
-          "reason": "Downloads the document status from the Autenti API."
+          "reason": {
+            "default": "Downloads the document status from the Autenti API.",
+            "translations": {
+              "pl": "Pobiera status dokumentu z API Autenti.",
+              "de": "Lädt den Dokumentstatus von der Autenti-API herunter."
+            }
+          }
         }
       }
     },
     {
       "guid": "369ca9e0-b552-4bb5-ae64-a4833294961b",
-      "name": "[AUTENTI API] Send for signature",
-      "description": "This action allows to start the signing process",
+      "name": {
+        "default": "[AUTENTI API] Send for signature",
+        "translations": {
+          "pl": "[AUTENTI API] Wyślij do podpisu",
+          "de": "[AUTENTI API] Zur Signatur senden"
+        }
+      },
+      "description": {
+        "default": "Starts the signing process.",
+        "translations": {
+          "pl": "Rozpoczyna proces podpisywania.",
+          "de": "Startet den Signaturvorgang."
+        }
+      },
       "assembly": "WebCon.Plugins.Signing.Autenti",
       "class": "WebCon.Plugins.Signing.Autenti.SendForSignature.SendForSignatureAction",
       "type": "CustomAction",
       "consents": {
         "attachments:read": {},
         "connections:credentials": {
-          "reason": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti."
+          "reason": {
+            "default": "Reads the Autenti connection (client ID, PEM private key) to sign in to Autenti.",
+            "translations": {
+              "pl": "Odczytuje połączenie Autenti (identyfikator klienta, klucz prywatny PEM), aby zalogować się do Autenti.",
+              "de": "Liest die Autenti-Verbindung (Client-ID, privater PEM-Schlüssel), um sich bei Autenti anzumelden."
+            }
+          }
         },
         "network:outbound": {
-          "reason": "Sends the documents and the recipients to the Autenti API."
+          "reason": {
+            "default": "Sends the documents and the recipients to the Autenti API.",
+            "translations": {
+              "pl": "Wysyła dokumenty i dane odbiorców do API Autenti.",
+              "de": "Sendet die Dokumente und die Empfänger an die Autenti-API."
+            }
+          }
         },
         "database:access": {
-          "reason": "Runs the configured SQL query that selects the attachments to send, when attachments are selected by SQL query."
+          "reason": {
+            "default": "Runs the configured SQL query that selects the attachments to send, when attachments are selected by SQL query.",
+            "translations": {
+              "pl": "Wykonuje skonfigurowane zapytanie SQL wybierające załączniki do wysłania, gdy załączniki są wybierane zapytaniem SQL.",
+              "de": "Führt die konfigurierte SQL-Abfrage aus, die die zu sendenden Anhänge auswählt, wenn Anhänge per SQL-Abfrage ausgewählt werden."
+            }
+          }
         }
       }
     }
